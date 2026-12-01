@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<article class="writeup">
+  <p class="kicker">
+    {% if page.challenge_set and page.challenge_set != "" %}{{ page.challenge_set }} · {% endif %}{{ page.date | date: "%B %Y" }}
+  </p>
+  <h1>{{ page.title }}</h1>
+
+  {% if page.summary and page.summary != "" %}
+  <p class="dek">{{ page.summary }}</p>
+  {% endif %}
+
+  <dl class="facts">
+    <div><dt>Published</dt><dd>{{ page.date | date: "%B %-d, %Y" }}</dd></div>
+    {% if page.difficulty and page.difficulty != "" %}
+    <div><dt>Difficulty</dt><dd>{{ page.difficulty }}</dd></div>
+    {% endif %}
+    {% if page.challenge_url and page.challenge_url != "" %}
+    <div><dt>Challenge</dt><dd><a href="{{ page.challenge_url }}">Try it yourself</a></dd></div>
+    {% endif %}
+  </dl>
+
+  {% if page.tools and page.tools.size > 0 %}
+  <ul class="tools" aria-label="Tools used">
+    {% for tool in page.tools %}{% if tool != "" %}<li>{{ tool }}</li>{% endif %}{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if page.answer and page.answer != "" %}
+  <details class="answer">
+    <summary>Show the answer (spoiler)</summary>
+    <p>{{ page.answer }}</p>
+  </details>
+  {% endif %}
+
+  <div class="body">
+    {{ content }}
+  </div>
+
+  <p class="back"><a href="{{ '/' | relative_url }}">← All writeups</a></p>
+</article>

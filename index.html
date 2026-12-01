@@ -1,0 +1,32 @@
+---
+layout: default
+title: Writeups
+---
+<section class="intro">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+{% assign months = site.posts | group_by_exp: "post", "post.date | date: '%B %Y'" %}
+
+{% if months.size == 0 %}
+  <p class="empty">No writeups yet. The first one is on its way.</p>
+{% endif %}
+
+{% for month in months %}
+<section class="month">
+  <h2>{{ month.name }}</h2>
+  <ul class="post-list">
+    {% for post in month.items %}
+    <li>
+      <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="post-meta">
+        {% if post.challenge_set and post.challenge_set != "" %}{{ post.challenge_set }}{% endif %}
+        {% if post.difficulty and post.difficulty != "" %} · {{ post.difficulty }}{% endif %}
+      </span>
+      {% if post.summary and post.summary != "" %}<p>{{ post.summary }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

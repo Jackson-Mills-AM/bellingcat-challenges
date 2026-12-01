@@ -1,0 +1,43 @@
+# ------------------------------------------------------------
+# Site settings — the only lines you may want to change are
+# marked with  <-- EDIT
+# ------------------------------------------------------------
+
+title: Bellingcat Challenge Writeups
+author: Jackson Mills
+description: >-
+  Step-by-step solutions to Bellingcat's monthly open-source
+  investigation challenges: how I found each answer, what didn't
+  work, and how I verified it.
+
+# Must match your repository name exactly (with a leading slash).
+baseurl: "/bellingcat-challenges"            # <-- EDIT only if you name the repo something else
+
+# Links shown in the site header. Leave as "" to hide.
+linkedin: ""                                 # <-- EDIT e.g. https://www.linkedin.com/in/yourname
+portfolio: ""                                # <-- EDIT (optional) e.g. your Muck Rack page
+
+# ------------------------------------------------------------
+# You shouldn't need to touch anything below this line
+# ------------------------------------------------------------
+permalink: /:year/:month/:title/
+timezone: America/Los_Angeles
+markdown: kramdown
+
+plugins:
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
