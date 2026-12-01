@@ -1,0 +1,84 @@
+media:
+  input: assets/images
+  output: /bellingcat-challenges/assets/images
+  rename: safe
+
+content:
+  - name: writeups
+    label: Writeups
+    type: collection
+    path: _posts
+    filename: "/{year}-{month}/{year}-{month}-{day}-{primary}.md"
+    create:
+      label: New writeup
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "Name of the challenge, e.g. Fully Stocked"
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: challenge_set
+        label: Challenge set
+        type: string
+        description: "The month's theme, e.g. Maritime Mysteries"
+      - name: challenge_url
+        label: Link to the challenge
+        type: string
+      - name: difficulty
+        label: Difficulty
+        type: select
+        options:
+          values: [Easy, Medium, Hard]
+      - name: tools
+        label: Tools used
+        type: string
+        list: true
+        description: "One tool per line, e.g. Google Earth Pro"
+      - name: summary
+        label: One-sentence summary
+        type: text
+        description: "Shows on the homepage and under the title"
+      - name: answer
+        label: Answer (hidden behind a spoiler button)
+        type: string
+      - name: body
+        label: Writeup
+        type: rich-text
+        default: |
+          ## The challenge
+
+          What I was given and what it asked.
+
+          ## How I solved it
+
+          ### Step 1:
+
+          ### Step 2:
+
+          ## Dead ends
+
+          What I tried that didn't work.
+
+          ## Verification
+
+          How I confirmed the answer.
+
+          ## What I learned
+
+  - name: about
+    label: About page
+    type: file
+    path: about.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
